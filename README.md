@@ -131,7 +131,3 @@ routes:
 ## License
 
 MIT
-
-```
-
-```
