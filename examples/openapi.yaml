@@ -1,0 +1,219 @@
+openapi: 3.0.0
+
+info:
+  title: Mynahq Demo API
+  version: 1.0.0
+  description: Demo OpenAPI 3.0.0 specification for testing Mynahq import.
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Health response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /users:
+    get:
+      summary: List users
+      operationId: listUsers
+      parameters:
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+            example: active
+
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+
+    post:
+      summary: Create user
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: User ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+    delete:
+      summary: Delete user
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: User ID
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: User deleted successfully
+
+  /orders/{orderId}/items/{itemId}:
+    get:
+      summary: Get order item
+      operationId: getOrderItem
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: Order ID
+          schema:
+            type: string
+        - name: itemId
+          in: path
+          required: true
+          description: Item ID
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order item detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderItem"
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: mynahq
+
+    CreateUserRequest:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          example: Jack
+        email:
+          type: string
+          format: email
+          example: jack@example.com
+
+    User:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - active
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Jack
+        email:
+          type: string
+          format: email
+          example: jack@example.com
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-01-01T00:00:00Z"
+        active:
+          type: boolean
+          example: true
+        role:
+          type: string
+          enum:
+            - admin
+            - user
+            - guest
+          example: admin
+
+    UserListResponse:
+      type: object
+      required:
+        - users
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+
+    OrderItem:
+      type: object
+      required:
+        - orderId
+        - itemId
+        - quantity
+        - price
+        - delivered
+      properties:
+        orderId:
+          type: string
+          example: ORD123
+        itemId:
+          type: string
+          example: ITEM456
+        quantity:
+          type: integer
+          example: 2
+        price:
+          type: number
+          format: float
+          example: 499.99
+        delivered:
+          type: boolean
+          example: false

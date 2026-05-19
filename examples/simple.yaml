@@ -1,0 +1,86 @@
+server:
+  host: 127.0.0.1
+  port: 3000
+  cors: true
+
+routes:
+  - method: GET
+    path: /health
+    response:
+      status: 200
+      body:
+        status: hot-reloaded
+        service: mynahq
+
+  - method: GET
+    path: /users
+    response:
+      status: 200
+      body:
+        users:
+          - id: 1
+            name: Jack
+          - id: 2
+            name: Alice
+
+  - method: GET
+    path: /users/:id
+    response:
+      status: 200
+      body:
+        id: "{{params.id}}"
+        name: "User {{params.id}}"
+
+  - method: POST
+    path: /login
+    body:
+      email: required
+      password: required
+    response:
+      status: 200
+      headers:
+        X-Mock-Source: Mynahq
+      body:
+        message: "Login mocked successfully"
+        email: "{{body.email}}"
+        token: "mock-token-123"
+        expiresIn: 3600
+
+  - method: GET
+    path: /search
+    query:
+      q: required
+    response:
+      status: 200
+      body:
+        query: "{{query.q}}"
+        results: []
+
+  - method: GET
+    path: /slow
+    response:
+      status: 200
+      delay: 1000
+      body:
+        message: "This took 1 second"
+
+scenarios:
+  payment-success:
+    routes:
+      - method: GET
+        path: /payment/status/:txnId
+        response:
+          status: 200
+          body:
+            txnId: "{{params.txnId}}"
+            status: paid
+
+  payment-failed:
+    routes:
+      - method: GET
+        path: /payment/status/:txnId
+        response:
+          status: 402
+          body:
+            txnId: "{{params.txnId}}"
+            status: failed

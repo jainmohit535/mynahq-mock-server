@@ -1,0 +1,38 @@
+[package]
+name = "mynahq"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Mohit Jain"]
+description = "A fast local API mock server powered by Rust. Mock REST APIs from YAML with one command."
+license = "MIT"
+repository = "https://github.com/YOUR_GITHUB_USERNAME/mockserve"
+readme = "README.md"
+keywords = ["mock", "api", "server", "cli", "testing"]
+categories = ["command-line-utilities", "development-tools::testing", "web-programming::http-server"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.7"
+clap = { version = "4", features = ["derive"] }
+http = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+notify = "6"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+reqwest = { version = "0.12", features = ["json"] }
+
+
+[[bin]]
+name = "mynahq"
+path = "src/main.rs"
+
