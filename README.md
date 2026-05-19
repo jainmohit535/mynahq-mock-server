@@ -22,47 +22,84 @@ Inspired by the mynah bird — known for mimicking sounds — Mynahq mimics APIs
 - ✅ Response delay simulation
 - ✅ Scenario switching
 
-## Getting Started
+# Quick Start (Recommended)
+
+Mynahq provides prebuilt binaries through GitHub Releases, so you do **not** need Rust installed to use it.
+
+## Download Releases
+
+👉 https://github.com/jainmohit535/mynahq-mock-server/releases/latest
+
+Choose the correct release file for your operating system from the release assets.
+
+---
+
+## Installation
+
+## macOS / Linux
+
+### 1. Download Release to your machine
+
+### 2. Give Executable Permission
+
+**_Note: use the exact downloaded filename to give the permission and run the executable_**
 
 ```bash
-cargo build
-cargo run -- init
-cargo run -- validate mock.yaml
-cargo run -- routes mock.yaml
-cargo run -- serve mock.yaml --watch
+chmod +x mynahq-macos-arm64
 ```
 
-Or run the included example:
+### 3. Run Server
 
 ```bash
-cargo run -- serve examples/simple.yaml
+./mynahq-macos-arm64 --help
 ```
 
-### Test the API
+---
 
-```bash
-curl http://127.0.0.1:3000/health
-curl http://127.0.0.1:3000/users
-curl http://127.0.0.1:3000/users/42
-curl "http://127.0.0.1:3000/search?q=rust"
+## Windows
+
+### 1. Download Release to your machine
+
+### 2. Open Terminal In Extracted Folder
+
+```powershell
+.\mynahq-windows-x86_64.exe --help
 ```
 
-Run a scenario:
+---
 
-```bash
-cargo run -- serve examples/simple.yaml --scenario payment-success
-curl http://127.0.0.1:3000/payment/status/TXN123
+### Optional: Add To PATH
+
+Add extracted folder path to Windows Environment Variables.
+
+Then run globally:
+
+```powershell
+mynahq-windows-x86_64.exe --help
 ```
+
+---
 
 ## CLI Commands
 
-````bash
+```bash
+mynahq init               # generate sample config
+mynahq import openapi.yaml --out mock.yaml               # generate yaml file from an OpenAPI YAML/JSON file
+mynahq import openapi.yaml --out mock.yaml --base-path /api/v1 --port 400               # generate yaml file from an OpenAPI YAML/JSON file and use custome base path and port
 mynahq serve <file>        # start mock server
 mynahq validate <file>     # validate config
 mynahq routes <file>       # list routes
-mynahq init               # generate sample config
 mynahq import <file>      # import OpenAPI
 
+```
+
+## OpenAPI import
+
+Generate a Mynahq config from an OpenAPI YAML/JSON file:
+
+```bash
+cargo run -- import examples/openapi.yaml --out generated-mock.yaml
+```
 
 ## Config example
 
@@ -80,14 +117,6 @@ routes:
       body:
         id: "{{params.id}}"
         name: "User {{params.id}}"
-````
-
-## OpenAPI import
-
-Generate a Mynahq config from an OpenAPI YAML/JSON file:
-
-```bash
-cargo run -- import examples/openapi.yaml --out generated-mock.yaml
 ```
 
 ## Why Mynahq?
