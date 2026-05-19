@@ -98,7 +98,7 @@ mynahq import <file>      # import OpenAPI
 Generate a Mynahq config from an OpenAPI YAML/JSON file:
 
 ```bash
-cargo run -- import examples/openapi.yaml --out generated-mock.yaml
+./mynahq-macos-arm64 import examples/openapi.yaml --out generated-mock.yaml
 ```
 
 ## Config example
