@@ -1,4 +1,7 @@
 ![CI](https://github.com/jainmohit535/mynahq-mock-server/actions/workflows/ci.yml/badge.svg)
+![npm](https://img.shields.io/npm/v/mynahq)
+![Crates.io](https://img.shields.io/crates/v/mynahq)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 # Mynahq
 
@@ -26,57 +29,48 @@ Inspired by the mynah bird — known for mimicking sounds — Mynahq mimics APIs
 
 Mynahq provides prebuilt binaries through GitHub Releases, so you do **not** need Rust installed to use it.
 
+## Run instantly with npx
+
+```bash
+npx mynahq import <open-api-file-name.yaml> --out mock.yaml
+npx mynahq serve mock.yaml --watch
+```
+
+---
+
+## Install globally with npm
+
+```bash
+npm install -g mynahq
+```
+
+Then:
+
+```bash
+mynahq import <open-api-file-name.yaml> --out mock.yaml
+mynahq serve mock.yaml --watch
+```
+
+---
+
+## Install with Cargo
+
+```bash
+cargo install mynahq
+```
+
+Then:
+
+```bash
+mynahq import <open-api-file-name.yaml> --out mock.yaml
+mynahq serve mock.yaml --watch
+```
+
 ## Download Releases
 
 👉 https://github.com/jainmohit535/mynahq-mock-server/releases/latest
 
 Choose the correct release file for your operating system from the release assets.
-
----
-
-## Installation
-
-## macOS / Linux
-
-### 1. Download Release to your machine
-
-### 2. Give Executable Permission
-
-**_Note: use the exact downloaded filename to give the permission and run the executable_**
-
-```bash
-chmod +x mynahq-macos-arm64
-```
-
-### 3. Run Server
-
-```bash
-./mynahq-macos-arm64 --help
-```
-
----
-
-## Windows
-
-### 1. Download Release to your machine
-
-### 2. Open Terminal In Extracted Folder
-
-```powershell
-.\mynahq-windows-x86_64.exe --help
-```
-
----
-
-### Optional: Add To PATH
-
-Add extracted folder path to Windows Environment Variables.
-
-Then run globally:
-
-```powershell
-mynahq-windows-x86_64.exe --help
-```
 
 ---
 
@@ -114,6 +108,7 @@ routes:
     path: /users/:id
     response:
       status: 200
+      delay: 1000
       body:
         id: "{{params.id}}"
         name: "User {{params.id}}"

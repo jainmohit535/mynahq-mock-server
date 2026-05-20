@@ -1,0 +1,16 @@
+{
+  "name": "mynahq",
+  "version": "0.1.0",
+  "description": "A fast local API mock server powered by Rust. Mock REST APIs from YAML with one command.",
+  "bin": {
+    "mynahq": "./index.js"
+  },
+  "scripts": {
+    "postinstall": "node postinstall.js"
+  },
+  "files": [
+    "index.js",
+    "postinstall.js"
+  ],
+  "license": "MIT"
+}
